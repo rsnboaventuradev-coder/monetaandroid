@@ -1,0 +1,687 @@
+/* --- GERAL --- */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+body.sidebar-open-noscroll {
+    overflow: hidden;
+}
+
+/* --- SCROLLBAR --- */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #1e1e1e;
+}
+::-webkit-scrollbar-thumb {
+    background: #4a4a4a;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #5a5a5a;
+}
+
+/* --- ANIMAÇÕES --- */
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+    animation: fade-in 0.5s ease-out forwards;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+.animate-shake {
+    animation: shake 0.3s ease-in-out;
+}
+
+/* --- SIDEBAR (REVISADO) --- */
+/* Estado padrão para mobile: escondida fora da tela */
+#app-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 16rem; /* Equivalente a w-64 do Tailwind */
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    z-index: 100; /* Fica acima de tudo, menos modais */
+}
+
+/* Estado da sidebar quando aberta em mobile */
+#app-sidebar.open {
+    transform: translateX(0);
+}
+
+/* Fundo escurecido que aparece quando a sidebar está aberta */
+.sidebar-overlay {
+    position: fixed;
+    inset: 0; /* top: 0; right: 0; bottom: 0; left: 0; */
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 99; /* Fica abaixo da sidebar mas acima do conteúdo */
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    pointer-events: none; /* Não pode ser clicado quando invisível */
+}
+
+/* Estado do overlay quando visível */
+.sidebar-overlay.visible {
+    opacity: 1;
+    pointer-events: auto; /* Permite que o clique feche o menu */
+}
+
+/* Estilos para telas maiores (desktop) */
+@media (min-width: 768px) { /* Breakpoint 'md' do Tailwind */
+    #app-sidebar {
+        position: static; /* Volta a fazer parte do layout */
+        transform: none; /* Remove a translação */
+        transition: none; /* Não precisa de transição */
+        z-index: auto;
+    }
+
+    .sidebar-overlay {
+        display: none; /* O overlay é desnecessário em desktop */
+    }
+
+    body.sidebar-open-noscroll {
+        overflow: auto; /* Garante que o scroll da página volte ao normal */
+    }
+}
+
+
+#app-sidebar .nav-item.active {
+    background-color: #2d2d2d;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+}
+
+/* --- BOTÕES --- */
+.btn-primary {
+    background-color: #4CAF50;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+    border: none;
+    cursor: pointer;
+}
+.btn-primary:hover {
+    transform: scale(1.05);
+}
+
+.btn-secondary {
+    background-color: #374151;
+    color: #e5e7eb;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    border: none;
+    cursor: pointer;
+}
+.btn-secondary:hover {
+    background-color: #4b5563;
+}
+
+.option-button {
+    background-color: #1f2937;
+    color: #d1d5db;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    border: 1px solid #4b5563;
+    cursor: pointer;
+}
+.option-button:hover {
+    background-color: #D4AF37;
+    color: #0A0A0C;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1);
+}
+
+.btn-type {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 2px solid #4b5563;
+    color: #d1d5db;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    cursor: pointer;
+}
+.btn-type.active {
+    background-color: #D4AF37;
+    color: #0A0A0C;
+    border-color: #D4AF37;
+}
+
+
+/* --- FORMULÁRIOS --- */
+.label-form {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #d1d5db;
+    margin-bottom: 0.25rem;
+}
+.input-form, textarea.input-form, select.input-form {
+    width: 100%;
+    background-color: rgba(55, 65, 81, 0.5);
+    border: 1px solid #4b5563;
+    border-radius: 0.375rem;
+    padding: 0.5rem;
+    color: white;
+}
+.input-form:focus, textarea.input-form:focus, select.input-form:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #D4AF37;
+    border-color: #D4AF37;
+}
+
+.input-file {
+    display: block;
+    width: 100%;
+    font-size: 0.875rem;
+    color: #9ca3af;
+}
+.input-file::file-selector-button {
+    margin-right: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    border: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background-color: rgba(212, 175, 55, 0.2);
+    color: #D4AF37;
+    cursor: pointer;
+}
+.input-file:hover::file-selector-button {
+    background-color: rgba(212, 175, 55, 0.3);
+}
+
+
+/* --- PINPAD --- */
+.pin-box {
+    height: 3.5rem;
+    width: 3rem;
+    background-color: rgba(31, 41, 55, 0.5);
+    border: 2px solid #374151;
+    border-radius: 0.375rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.875rem;
+    color: #D4AF37;
+    font-weight: 700;
+    transition: border-color 0.2s;
+}
+.pin-box.border-brand-gold {
+    border-color: #D4AF37;
+}
+
+.numpad-button, .numpad-btn {
+    width: 100%;
+    height: 4rem;
+    background-color: rgba(31, 41, 55, 0.5);
+    border-radius: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: white;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+}
+.numpad-button:hover, .numpad-btn:hover {
+    background-color: #374151;
+}
+
+/* --- MODAL --- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 150; /* Acima de tudo */
+    animation: fade-in 0.2s ease-out;
+}
+.modal-content {
+    background-color: #0A0A0C;
+    border-radius: 0.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,.25);
+    width: 100%;
+    max-width: 32rem;
+    margin: 1rem;
+    border: 1px solid #374151;
+}
+.modal-header {
+    padding: 1rem;
+    border-bottom: 1px solid #374151;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.modal-body {
+    padding: 1.5rem;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+.modal-footer {
+    padding: 1rem;
+    background-color: rgba(31, 41, 55, 0.5);
+    border-bottom-left-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+.modal-close-btn {
+     color: #9ca3af;
+     background: none;
+     border: none;
+     cursor: pointer;
+}
+.modal-close-btn:hover {
+    color: white;
+}
+
+/* --- ESTILOS PARA MODAL DE IMPORTAÇÃO (NOVO) --- */
+.modal-content.modal-xl {
+    max-width: 64rem; /* 1024px */
+}
+
+.input-import {
+    width: 100%;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 0.375rem;
+    padding: 0.5rem;
+    color: #e5e7eb;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.input-import:focus {
+    background-color: rgba(55, 65, 81, 0.5);
+    border-color: #4b5563;
+    outline: none;
+}
+
+.btn-toggle-type {
+    padding: 0.25rem 0.5rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 80px;
+    transition: background-color 0.2s, color 0.2s;
+    border: none;
+}
+
+.btn-toggle-type.despesa {
+    background-color: rgba(255, 82, 82, 0.2);
+    color: #FF5252;
+}
+
+.btn-toggle-type.receita {
+    background-color: rgba(76, 175, 80, 0.2);
+    color: #4CAF50;
+}
+
+.btn-ignore-transaction {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* --- ESTILOS PARA TABELA DE PARCERIAS --- */
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-badge.pago, .status-badge.recebido {
+    background-color: rgba(76, 175, 80, 0.2);
+    color: #4CAF50;
+}
+
+.status-badge.enviado {
+    background-color: rgba(212, 175, 55, 0.2);
+    color: #D4AF37;
+}
+
+.status-badge.pendente {
+     background-color: rgba(255, 82, 82, 0.2);
+    color: #FF5252;
+}
+/* --- ESTILOS PARA MÓDULO DE INVESTIMENTOS (NOVO DESIGN) --- */
+
+.invest-tabs {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 1px solid #2d2d2d;
+}
+
+.tab-item {
+    padding: 0.75rem 1rem;
+    border: none;
+    background-color: transparent;
+    color: #888; /* cinza */
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s, box-shadow 0.2s;
+    border-bottom: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tab-item:hover {
+    color: #f0f0f0;
+}
+
+.tab-item.active {
+    color: #4CAF50; /* verde */
+    border-bottom-color: #4CAF50;
+}
+
+.metric-card {
+    background-color: #1a1a1d;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid #2d2d2d;
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-card {
+    background-color: #1a1a1d;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid #2d2d2d;
+}
+
+.card-title {
+    font-size: 0.875rem;
+    color: #888;
+    margin-bottom: 0.5rem;
+}
+
+.card-value {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #f0f0f0;
+    line-height: 1;
+}
+
+.card-subtitle {
+    font-size: 0.875rem;
+    color: #888;
+    margin-top: 0.25rem;
+}
+
+.card-header {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #f0f0f0;
+    margin-bottom: 1rem;
+}
+/* --- ESTILOS ADICIONAIS PARA RESERVA DE EMERGÊNCIA --- */
+
+.info-card {
+    background-color: rgba(76, 175, 80, 0.1); /* verde com transparência */
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+}
+
+/* Estilo para o slider do calibrador */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    background: #4b5563; /* gray-600 */
+    border-radius: 5px;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #D4AF37; /* dourado */
+    cursor: pointer;
+    border-radius: 50%;
+    border: 2px solid #0F0F12;
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: #D4AF37;
+    cursor: pointer;
+    border-radius: 50%;
+     border: 2px solid #0F0F12;
+}
+
+/* Estilo para o toggle switch do Modo Foco */
+.toggle-switch-label {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+.toggle-switch-label input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #4b5563;
+    transition: .4s;
+    border-radius: 34px;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+input:checked + .slider {
+    background-color: #4CAF50;
+}
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+/* --- ESTILOS PARA ABA DE RENDA VARIÁVEL E DIAGRAMA --- */
+
+.diagrama-modal .modal-content {
+    max-width: 48rem; /* 768px */
+}
+
+.diagrama-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    align-items: center;
+}
+
+.diagrama-pergunta {
+    font-weight: 500;
+    color: #f0f0f0;
+}
+
+.diagrama-botoes {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.diagrama-botoes button {
+    padding: 0.5rem 1rem;
+    border: 1px solid #4b5563;
+    background-color: transparent;
+    color: #9ca3af;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.diagrama-botoes button.active-sim {
+    background-color: #4CAF50;
+    border-color: #4CAF50;
+    color: white;
+}
+
+.diagrama-botoes button.active-nao {
+    background-color: #FF5252;
+    border-color: #FF5252;
+    color: white;
+}
+
+.diagrama-resultado {
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    margin-top: 1.5rem;
+    border: 1px solid;
+}
+
+.diagrama-resultado-elite { border-color: #4CAF50; background-color: rgba(76, 175, 80, 0.1); }
+.diagrama-resultado-boa { border-color: #D4AF37; background-color: rgba(212, 175, 55, 0.1); }
+.diagrama-resultado-estudo { border-color: #f97316; background-color: rgba(249, 115, 22, 0.1); }
+.diagrama-resultado-evitar { border-color: #FF5252; background-color: rgba(255, 82, 82, 0.1); }
+
+.rv-setor-group {
+    margin-bottom: 1.5rem;
+}
+
+.rv-setor-header {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #D4AF37;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #2d2d2d;
+}
+
+/* --- ESTILOS PARA ABA DE CRIPTOATIVOS --- */
+
+.info-card-red {
+    background-color: rgba(255, 82, 82, 0.1); /* brand-red com transparência */
+    border: 1px solid rgba(255, 82, 82, 0.3);
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+}
+
+.info-card-red .card-header {
+    color: #FF5252; /* brand-red */
+}
+/* --- ESTILOS PARA ABA DE CONFIGURAÇÕES --- */
+
+.config-section {
+    background-color: #1a1a1d;
+    border: 1px solid #2d2d2d;
+    border-radius: 0.5rem;
+}
+
+.section-title {
+    padding: 1rem 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #f0f0f0;
+    border-bottom: 1px solid #2d2d2d;
+}
+
+.section-content {
+    padding: 1.5rem;
+}
+
+.form-row {
+    margin-bottom: 1.5rem;
+}
+
+.btn-danger {
+    background-color: #FF5252;
+    color: white;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s;
+}
+
+.btn-danger:hover {
+    background-color: #e53e3e;
+}
+
+/* --- ESTILOS PARA RELATÓRIOS --- */
+.report-table th {
+    padding: 0.75rem;
+}
+.report-table td {
+    padding: 0.75rem;
+    border-top: 1px solid #2d2d2d;
+}
+
+.progress-bar-container {
+    background-color: #374151;
+    border-radius: 9999px;
+    height: 0.5rem;
+}
+
+.progress-bar {
+    background-color: #D4AF37;
+    height: 100%;
+    border-radius: 9999px;
+}
+
+/* --- ESTILOS PARA REBALANCEAMENTO DE CARTEIRA --- */
+.rebalance-bar-container {
+    height: 12px;
+    background-color: #374151;
+    border-radius: 6px;
+    position: relative;
+    margin-top: 4px;
+}
+.rebalance-bar {
+    height: 100%;
+    border-radius: 6px;
+}
+.rebalance-marker {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 2px;
+    background-color: white;
+}
+

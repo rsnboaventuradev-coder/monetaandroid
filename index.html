@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moneta - Controle Financeiro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-dark': '#0F0F12',
+                        'brand-darker': '#0A0A0C',
+                        'brand-green': '#4CAF50',
+                        'brand-gold': '#D4AF37',
+                        'brand-red': '#FF5252',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-dark text-gray-200 antialiased h-full">
+
+    <div id="app-container" class="flex h-full overflow-hidden">
+        <!-- Classes de transição removidas para serem controladas exclusivamente pelo CSS -->
+        <aside id="app-sidebar" class="w-64 bg-brand-darker flex-shrink-0"></aside>
+        
+        <!-- Conteúdo principal será renderizado aqui pelo JS -->
+        <main id="main-content" class="flex-1 overflow-y-auto"></main>
+    </div>
+    
+    <!-- Container para Modais -->
+    <div id="modal-container"></div>
+
+    <!-- Bibliotecas Externas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'></script>
+    
+    <!-- Script Principal da Aplicação -->
+    <script type="module" src="./js/app.js"></script>
+</body>
+</html>
+
